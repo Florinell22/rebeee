@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Pentru Rebeca</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at bottom, #0b0012, #000);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* STELE */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+.card {
+    background: rgba(0,0,0,0.65);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(180,0,255,0.6);
+    z-index: 10;
+}
+
+h1 {
+    color: #d8b4ff;
+    font-size: 36px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* INIMI */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: fall linear infinite;
+    opacity: 0.9;
+}
+
+.white { color: white; }
+.purple { color: #c084fc; }
+
+@keyframes fall {
+    from { transform: translateY(-10vh); }
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Pentru Rebeca 💜</h1>
+    <p>
+        Rebeca, poate că nu-ți spun suficient de des, dar vreau să știi cât de mult însemni pentru mine.<br><br>
+
+        Te apreciez nu doar pentru ceea ce faci, ci pentru ceea ce ești.  
+        Pentru felul în care zâmbești când nu vrei să arăți că te doare.  
+        Pentru felul în care încerci să fii puternică chiar și atunci când ești obosită de tot.  
+        Pentru toate luptele tale tăcute, pe care nu le vede nimeni, dar pe care eu le simt.<br><br>
+
+        Sunt momente în care viața nu e blândă cu tine.  
+        Momente în care simți că totul se prăbușește,  
+        că nu mai ai putere să mergi înainte.  
+        Și vreau să știi ceva foarte clar:  
+        în acele momente, eu nu plec nicăieri.<br><br>
+
+        Voi fi lângă tine și în zilele în care plângi,  
+        și în nopțile în care nu poți dormi,  
+        și în momentele în care nu mai crezi în tine.<br><br>
+
+        Dacă lumea devine rece cu tine,  
+        eu vreau să fiu locul tău cald.  
+        Dacă totul devine întuneric,  
+        eu vreau să fiu lumina ta mică, dar constantă.<br><br>
+
+        Nu pot să-ți promit o viață ușoară,  
+        dar îți promit că nu vei fi singură.  
+        Că fricile tale vor conta.  
+        Că lacrimile tale vor conta.<br><br>
+
+        Rebeca, nu ești singură.  
+        Nu acum.  
+        Nu mâine.  
+        Nu niciodată, atâta timp cât eu sunt aici.<br><br>
+
+        Și chiar dacă vor veni perioade negre,  
+        le vom trece împreună.  
+        Pas cu pas.  
+        Mână în mână.  
+        Inimă lângă inimă. 💜
+    </p>
+</div>
+
+<script>
+// STELE
+for (let i = 0; i < 120; i++) {
+    const star = document.createElement("div");
+    star.classList.add("star");
+    const size = Math.random() * 2 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDuration = (2 + Math.random() * 5) + "s";
+    document.body.appendChild(star);
+}
+
+// INIMI
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    const colors = ["white", "purple"];
+    heart.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
